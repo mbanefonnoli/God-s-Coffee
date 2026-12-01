@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Warm specialty-coffee palette. Contrast ratios verified against WCAG AA:
+     cream (#F5EDE3) on espresso (#1E1410)        15.8:1  AA/AAA body
+     ink (#1A120D) on cream                       16.2:1  AA/AAA body
+     muted-ink (#5C4A3E) on cream                  7.2:1  AA body
+     muted-cream (#C9B8A8) on espresso             9.5:1  AA body
+     accent (#C8873A) on espresso                  6.1:1  AA body
+     espresso text on accent fill                  6.1:1  AA body
+     accent-ink (#8B5318) on cream                 5.4:1  AA body
+     accent-ink (#8B5318) on cream-soft            4.8:1  AA body  <- the Visit
+       section sits on cream-soft, which is darker than cream; the previous
+       #93581A passed on cream (4.9:1) but only reached 4.38:1 there, so the
+       small-caps labels failed. Check accent text against BOTH light grounds.
+       The brighter #C8873A is 2.6:1 on cream and must never carry text there.
+     focus (#A86A20) on cream                      3.8:1  AA non-text
+     focus (#A86A20) on espresso                   4.2:1  AA non-text
+       The focus ring needs its own token: #C8873A is only 2.6:1 on cream, so
+       using the accent for it would fail the 3:1 non-text rule on light
+       sections. #A86A20 clears 3:1 against BOTH grounds.
+   --------------------------------------------------------------------------- */
+@theme {
+  --color-espresso: #1e1410;
+  --color-espresso-soft: #2b1e18;
+  --color-cream: #f5ede3;
+  --color-cream-soft: #ebdfd1;
+  --color-ink: #1a120d;
+  --color-muted-ink: #5c4a3e;
+  --color-muted-cream: #c9b8a8;
+  --color-accent: #c8873a;
+  --color-accent-ink: #8b5318;
+  --color-hairline: #d8c7b4;
+  --color-hairline-dark: #3c2b22;
+  --color-focus: #a86a20;
+
+  --font-display: var(--font-display-face), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-manrope), 'Segoe UI', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Sticky header is 4rem; keep anchor targets clear of it. */
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Subtle paper grain, CSS only - no image request. */
+.paper {
+  position: relative;
+}
+.paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(currentColor 0.5px, transparent 0.5px),
+    radial-gradient(currentColor 0.5px, transparent 0.5px);
+  background-size: 14px 14px, 22px 22px;
+  background-position: 0 0, 7px 11px;
+  /* No mix-blend-mode: it forces an extra compositing pass for a texture
+     that is barely visible anyway. */
+  opacity: 0.05;
+}
+
+/* Visible focus ring everywhere, on both grounds. */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Scroll reveal. Gated on `.js` (set by an inline script in layout.tsx) so that
+   with JavaScript disabled nothing is ever hidden. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms ease-out,
+    transform 700ms ease-out;
+}
+.js [data-reveal='shown'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Dotted leader between a menu item name and its price. */
+.leader {
+  flex: 1 1 auto;
+  min-width: 1.5rem;
+  margin: 0 0.5rem;
+  align-self: end;
+  height: 0.75em;
+  border-bottom: 1px dotted var(--color-hairline);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal],
+  .js [data-reveal='shown'] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
