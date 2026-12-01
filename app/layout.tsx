@@ -54,10 +54,12 @@ export const metadata: Metadata = {
 function buildJsonLd() {
   const address = real(site.address);
   const phone = real(site.phone);
+  const email = real(site.email);
   const mapsUrl = real(site.mapsUrl);
 
   const openingHoursSpecification = site.hours
     .map((entry) => {
+      if (entry.closed) return null;
       const range = parseTimeRange(entry.time);
       const days = parseDays(entry.days.en);
       if (!range || days.length === 0) return null;
@@ -85,6 +87,7 @@ function buildJsonLd() {
   if (canonical) schema.url = canonical;
   if (canonical) schema.image = `${canonical.replace(/\/$/, '')}${site.images.hero}`;
   if (phone) schema.telephone = `+${phoneDigits(phone)}`;
+  if (email) schema.email = email;
   if (address || city) {
     schema.address = {
       '@type': 'PostalAddress',

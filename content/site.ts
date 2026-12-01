@@ -18,38 +18,39 @@ export interface MenuCategory {
 
 export interface Hours {
   days: L;
+  /** Opening range, e.g. "08:00 - 17:00". Ignored when `closed` is true. */
   time: string;
+  /** Renders the localised "Closed" label and is omitted from the schema. */
+  closed?: boolean;
 }
 
 export const site = {
   name: "God's Coffee", // confirmed from the in-store chalkboard
   // MOCK: demo copy so the owner can judge tone and layout. Replace with their words.
   tagline: {
-    ro: 'Cafea de specialitate, preparată cu grijă, în Constanța.',
-    en: 'Specialty coffee, made with care, in Constanța.',
+    ro: 'Cafea de specialitate, preparată cu grijă, în București.',
+    en: 'Specialty coffee, made with care, in Bucharest.',
   },
   // MOCK: demo copy. Replace with the owner's own story.
   about: {
-    ro: "God's Coffee este o cafenea mică din Constanța, unde fiecare ceașcă se face pe îndelete. Lucrăm cu cafea de specialitate și ne bucurăm să vedem aceleași fețe revenind. Treci pe la noi pentru un espresso rapid sau rămâi la o conversație lungă.",
-    en: "God's Coffee is a small coffee shop in Constanța where every cup is made unhurriedly. We work with specialty coffee and love seeing the same faces come back. Stop by for a quick espresso, or stay for a long conversation.",
+    ro: "God's Coffee este o cafenea mică din București, unde fiecare ceașcă se face pe îndelete. Lucrăm cu cafea de specialitate și ne bucurăm să vedem aceleași fețe revenind. Treci pe la noi pentru un espresso rapid sau rămâi la o conversație lungă.",
+    en: "God's Coffee is a small coffee shop in Bucharest where every cup is made unhurriedly. We work with specialty coffee and love seeing the same faces come back. Stop by for a quick espresso, or stay for a long conversation.",
   },
-  city: 'Constanța',
-  address: 'Șos. Iancului nr. 128',
+  city: 'București',
+  address: 'Șos. Iancului nr. 128, sector 2',
   // Address search link. Swap for the owner's Google Business Profile link
   // when they have one, so reviews and opening hours show on the map card.
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=%C8%98os.+Iancului+128%2C+Constan%C8%9Ba',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=%C8%98os.+Iancului+128%2C+sector+2%2C+Bucure%C8%99ti',
   // Short wayfinding note shown under the address.
   addressNote: { ro: 'În zona Mega Mall', en: 'Near Mega Mall' },
-  // MOCK: placeholder opening hours. Confirm the real ones with the owner.
   hours: [
-    { days: { ro: 'Luni – Vineri', en: 'Monday – Friday' }, time: '08:00 – 20:00' },
-    { days: { ro: 'Sâmbătă', en: 'Saturday' }, time: '09:00 – 20:00' },
-    { days: { ro: 'Duminică', en: 'Sunday' }, time: '10:00 – 18:00' },
+    { days: { ro: 'Luni – Vineri', en: 'Monday – Friday' }, time: '08:00 – 17:00' },
+    { days: { ro: 'Sâmbătă', en: 'Saturday' }, time: '08:00 – 15:00' },
+    { days: { ro: 'Duminică', en: 'Sunday' }, time: '', closed: true },
   ] as Hours[],
-  // MOCK: deliberately non-working numbers (all zeros) so nobody calls a
-  // stranger from the demo. Swap in the real ones before showing customers.
-  phone: '+40 700 000 000',
-  whatsapp: '40700000000', // digits only, used for wa.me link
+  phone: '+40 741 020 627',
+  whatsapp: '40741020627', // digits only, used for wa.me link
+  email: 'godscoffeetea@gmail.com',
   social: {
     instagram: 'https://www.instagram.com/godscoffeetea',
     tiktok: 'https://www.tiktok.com/@godscoffee1',

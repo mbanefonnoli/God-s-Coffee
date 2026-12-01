@@ -35,6 +35,8 @@ export const ui = {
   hoursLabel: { ro: 'Program', en: 'Opening hours' },
   contactLabel: { ro: 'Contact', en: 'Contact' },
   openInMaps: { ro: 'Deschide în Google Maps', en: 'Open in Google Maps' },
+  emailUs: { ro: 'Scrie-ne pe email', en: 'Email us' },
+  closedLabel: { ro: 'Închis', en: 'Closed' },
   callUs: { ro: 'Sună-ne', en: 'Call us' },
   daysColumn: { ro: 'Zile', en: 'Days' },
   timeColumn: { ro: 'Ore', en: 'Hours' },

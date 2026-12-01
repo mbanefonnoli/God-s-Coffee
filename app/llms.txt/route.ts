@@ -35,15 +35,19 @@ function buildLlmsTxt(): string {
 
   if (site.hours.length > 0) {
     lines.push('## Opening hours');
-    for (const entry of site.hours) lines.push(`- ${entry.days.en}: ${entry.time}`);
+    for (const entry of site.hours) {
+      lines.push(`- ${entry.days.en}: ${entry.closed ? 'Closed' : entry.time}`);
+    }
     lines.push('');
   }
 
   const phone = real(site.phone);
   const whatsapp = real(site.whatsapp);
-  if (phone || whatsapp) {
+  if (phone || whatsapp || real(site.email)) {
     lines.push('## Contact');
     if (phone) lines.push(`- Phone: ${phone}`);
+    const email = real(site.email);
+    if (email) lines.push(`- Email: ${email}`);
     if (whatsapp) lines.push(`- WhatsApp: https://wa.me/${whatsapp.replace(/\D/g, '')}`);
     lines.push('');
   }

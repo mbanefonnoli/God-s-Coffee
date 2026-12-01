@@ -13,6 +13,7 @@ export default function Visit() {
   const city = real(site.city);
   const mapsUrl = real(site.mapsUrl);
   const phone = real(site.phone);
+  const email = real(site.email);
   const tel = telLink(site.phone);
   const whatsapp = waLink(site.whatsapp, `${u('whatsappPrefill')} ${site.name}.`);
   const hours = site.hours;
@@ -97,6 +98,15 @@ export default function Visit() {
                 </span>
               )}
 
+              {email && (
+                <a
+                  href={`mailto:${email}`}
+                  className="flex min-h-12 items-center justify-center rounded-full border border-ink/25 px-6 text-center text-base font-semibold text-ink transition-colors hover:bg-cream"
+                >
+                  {u('emailUs')}
+                </a>
+              )}
+
               {whatsapp ? (
                 <ExternalLink
                   href={whatsapp}
@@ -152,7 +162,11 @@ export default function Visit() {
                         {t(entry.days)}
                       </th>
                       <td className="py-3 text-right tabular-nums text-muted-ink">
-                        {entry.time}
+                        {entry.closed ? (
+                          <span className="tracking-wide uppercase">{u('closedLabel')}</span>
+                        ) : (
+                          entry.time
+                        )}
                       </td>
                     </tr>
                   ))}
