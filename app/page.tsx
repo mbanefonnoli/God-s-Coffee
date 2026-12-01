@@ -42,7 +42,7 @@ export default function Home() {
       <span id="top" />
       <Header logo={logo} />
       <main id="main">
-        <Hero hero={hero} />
+        <Hero hero={hero} logo={logo} />
         <Menu />
         <About image={gallery[0]} />
         <Gallery images={gallery} />

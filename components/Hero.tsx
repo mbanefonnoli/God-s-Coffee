@@ -6,9 +6,10 @@ import { isTodoL, waLink } from '@/lib/format';
 import { useLang } from '@/lib/lang';
 import ExternalLink from './ExternalLink';
 import Placeholder from './Placeholder';
+import Image from 'next/image';
 import SmartImage from './SmartImage';
 
-export default function Hero({ hero }: { hero: Asset }) {
+export default function Hero({ hero, logo }: { hero: Asset; logo: Asset }) {
   const { t, u } = useLang();
   const whatsapp = waLink(site.whatsapp, `${u('whatsappPrefill')} ${site.name}.`);
   const taglineMissing = isTodoL(site.tagline);
@@ -16,7 +17,7 @@ export default function Hero({ hero }: { hero: Asset }) {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden bg-espresso text-cream sm:min-h-[36rem]"
+      className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden bg-espresso text-cream sm:min-h-[36rem]"
     >
       {/* Background: real photo when available, warm gradient otherwise. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
@@ -38,7 +39,20 @@ export default function Hero({ hero }: { hero: Asset }) {
         <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/75 to-espresso/25" />
       </div>
 
-      <div className="mx-auto w-full max-w-6xl px-4 pt-10 pb-10 sm:px-6 sm:pt-28 sm:pb-20">
+      {logo.exists && (
+        <div className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12">
+          <Image
+            src={logo.src}
+            alt=""
+            width={160}
+            height={160}
+            loading="eager"
+            className="h-16 w-16 sm:h-24 sm:w-24"
+          />
+        </div>
+      )}
+
+      <div className="mx-auto w-full max-w-6xl px-4 pt-10 pb-10 sm:px-6 sm:pt-16 sm:pb-20">
         {!hero.exists && (
           <Placeholder label="photoPlaceholder" tone="dark" className="mb-5" />
         )}

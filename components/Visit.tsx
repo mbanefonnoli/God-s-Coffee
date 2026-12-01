@@ -5,6 +5,7 @@ import { isTodoL, real, telLink, waLink } from '@/lib/format';
 import { useLang } from '@/lib/lang';
 import ExternalLink from './ExternalLink';
 import Placeholder from './Placeholder';
+import OpenNow from './OpenNow';
 import Reveal from './Reveal';
 
 export default function Visit() {
@@ -127,9 +128,12 @@ export default function Visit() {
           </Reveal>
 
           <Reveal delay={80}>
-            <h3 className="text-xs font-semibold tracking-[0.2em] text-accent-ink uppercase">
-              {u('hoursLabel')}
-            </h3>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h3 className="text-xs font-semibold tracking-[0.2em] text-accent-ink uppercase">
+                {u('hoursLabel')}
+              </h3>
+              <OpenNow />
+            </div>
             {hours.length === 0 ? (
               <div className="mt-3 rounded-sm border-2 border-dashed border-hairline bg-cream/60 px-5 py-8">
                 <p className="font-display text-base text-ink">

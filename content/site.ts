@@ -137,10 +137,8 @@ export const site = {
       },
       gallery: [
         {
-          // Neutral on purpose - tell me who this is and their role and I will
-          // name them here (e.g. "Ion, barista la God's Coffee").
-          ro: 'Un bărbat în cafenea, gesticulând către cameră',
-          en: 'A man in the coffee shop, gesturing towards the camera',
+          ro: "Proprietarul God's Coffee în cafenea",
+          en: "The owner of God's Coffee in the shop",
         },
         {
           ro: 'Espresso proaspăt într-o ceașcă de ceramică pictată manual',
