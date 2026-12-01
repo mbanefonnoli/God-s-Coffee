@@ -26,10 +26,9 @@ export interface Hours {
 
 export const site = {
   name: "God's Coffee", // confirmed from the in-store chalkboard
-  // MOCK: demo copy so the owner can judge tone and layout. Replace with their words.
   tagline: {
-    ro: 'Cafea de specialitate, preparată cu grijă, în București.',
-    en: 'Specialty coffee, made with care, in Bucharest.',
+    ro: 'Cafea de specialitate din cele mai cunoscute regiuni producătoare de cafea; produse Bio de calitate.',
+    en: "Specialty coffee from the world's best-known growing regions; quality organic products.",
   },
   // MOCK: demo copy. Replace with the owner's own story.
   about: {
@@ -38,8 +37,7 @@ export const site = {
   },
   city: 'București',
   address: 'Șos. Iancului nr. 128, sector 2',
-  // Address search link. Swap for the owner's Google Business Profile link
-  // when they have one, so reviews and opening hours show on the map card.
+  // Confirmed by the owner as pointing to the right place.
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=%C8%98os.+Iancului+128%2C+sector+2%2C+Bucure%C8%99ti',
   // Short wayfinding note shown under the address.
   addressNote: { ro: 'În zona Mega Mall', en: 'Near Mega Mall' },
@@ -55,20 +53,21 @@ export const site = {
     instagram: 'https://www.instagram.com/godscoffeetea',
     tiktok: 'https://www.tiktok.com/@godscoffee1',
   },
-  // Three short points shown between About and the gallery. Factual only.
+  // Three short points shown between About and the gallery. The first two are
+  // the owner's own words; keep them factual.
   highlights: [
     {
-      title: { ro: 'Cafea de specialitate MABÓ', en: 'MABÓ specialty coffee' },
+      title: { ro: 'Cafea de specialitate', en: 'Specialty coffee' },
       text: {
-        ro: 'Boabe prăjite de MABÓ, preparate la espressor în fiecare zi.',
-        en: 'Beans roasted by MABÓ, pulled fresh on the machine every day.',
+        ro: 'Din cele mai cunoscute regiuni producătoare de cafea din lume.',
+        en: "From the world's best-known coffee-growing regions.",
       },
     },
     {
-      title: { ro: 'Latte art', en: 'Latte art' },
+      title: { ro: 'Produse Bio', en: 'Organic products' },
       text: {
-        ro: 'Fiecare cappuccino și latte pleacă de la bar cu model în lapte.',
-        en: 'Every cappuccino and latte leaves the bar with milk art on top.',
+        ro: 'Produse Bio de calitate, alese cu atenție.',
+        en: 'Quality organic products, carefully chosen.',
       },
     },
     {
