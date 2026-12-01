@@ -7,6 +7,8 @@ import Hero from '@/components/Hero';
 import Menu from '@/components/Menu';
 import About from '@/components/About';
 import Gallery from '@/components/Gallery';
+import Highlights from '@/components/Highlights';
+import MobileContactBar from '@/components/MobileContactBar';
 import Visit from '@/components/Visit';
 import Footer from '@/components/Footer';
 
@@ -45,10 +47,12 @@ export default function Home() {
         <Hero hero={hero} logo={logo} />
         <Menu />
         <About image={gallery[0]} />
+        <Highlights />
         <Gallery images={gallery} />
         <Visit />
       </main>
       <Footer year={new Date().getFullYear()} />
+      <MobileContactBar />
     </>
   );
 }

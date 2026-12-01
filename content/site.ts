@@ -55,6 +55,30 @@ export const site = {
     instagram: 'https://www.instagram.com/godscoffeetea',
     tiktok: 'https://www.tiktok.com/@godscoffee1',
   },
+  // Three short points shown between About and the gallery. Factual only.
+  highlights: [
+    {
+      title: { ro: 'Cafea de specialitate MABÓ', en: 'MABÓ specialty coffee' },
+      text: {
+        ro: 'Boabe prăjite de MABÓ, preparate la espressor în fiecare zi.',
+        en: 'Beans roasted by MABÓ, pulled fresh on the machine every day.',
+      },
+    },
+    {
+      title: { ro: 'Latte art', en: 'Latte art' },
+      text: {
+        ro: 'Fiecare cappuccino și latte pleacă de la bar cu model în lapte.',
+        en: 'Every cappuccino and latte leaves the bar with milk art on top.',
+      },
+    },
+    {
+      title: { ro: 'Cafea la pachet', en: 'Beans to take home' },
+      text: {
+        ro: 'Pachete de cafea MABÓ disponibile la bar, pentru acasă.',
+        en: 'Bags of MABÓ coffee available at the bar, to brew at home.',
+      },
+    },
+  ],
   currency: 'RON',
   menu: [
     {
@@ -118,6 +142,20 @@ export const site = {
       ],
     },
     {
+      id: 'la-pachet',
+      title: { ro: 'Cafea la pachet', en: 'Beans to take home' },
+      items: [
+        {
+          name: { ro: 'Cafea boabe MABÓ', en: 'MABÓ coffee beans' },
+          description: {
+            ro: 'Întreabă la bar ce origini avem azi.',
+            en: 'Ask at the bar which origins are in today.',
+          },
+          price: null, // TODO: weights, origins and prices from the owner
+        },
+      ],
+    },
+    {
       id: 'patiserie',
       title: { ro: 'Patiserie', en: 'Pastries' },
       items: [
@@ -129,7 +167,14 @@ export const site = {
   ] as MenuCategory[],
   images: {
     hero: '/images/hero.webp',
-    gallery: ['/images/g1.webp', '/images/g2.webp', '/images/g3.webp', '/images/g4.webp'],
+    gallery: [
+      '/images/g1.webp',
+      '/images/g2.webp',
+      '/images/g3.webp',
+      '/images/g4.webp',
+      '/images/g5.webp',
+      '/images/g6.webp',
+    ],
     alt: {
       hero: {
         ro: 'Ilustrație: o ramură de cafea cu frunze, cireșe și boabe',
@@ -147,6 +192,14 @@ export const site = {
         {
           ro: 'Cappuccino cu artă în lapte în formă de lebădă, ținut în mână',
           en: 'A cappuccino with swan latte art, held in one hand',
+        },
+        {
+          ro: 'Latte art rozetă într-o ceașcă de ceramică',
+          en: 'Rosetta latte art in a ceramic cup',
+        },
+        {
+          ro: 'Frappe cu frișcă și sos de ciocolată',
+          en: 'Frappe with whipped cream and chocolate sauce',
         },
         { ro: 'Ilustrație: boabe de cafea împrăștiate', en: 'Illustration: scattered coffee beans' },
       ] as L[],

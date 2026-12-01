@@ -9,10 +9,12 @@ import SmartImage from './SmartImage';
 
 // Asymmetric grid: the first image is tall, the rest fill around it.
 const LAYOUT = [
-  { className: 'sm:col-span-2 sm:row-span-2', aspect: '1 / 1', width: 1200, height: 1200 },
+  { className: 'col-span-2 sm:col-span-2 sm:row-span-2', aspect: '1 / 1', width: 1200, height: 1200 },
   { className: '', aspect: '4 / 5', width: 700, height: 875 },
   { className: '', aspect: '4 / 5', width: 700, height: 875 },
-  { className: 'sm:col-span-2', aspect: '16 / 9', width: 1200, height: 675 },
+  { className: '', aspect: '4 / 5', width: 700, height: 875 },
+  { className: '', aspect: '4 / 5', width: 700, height: 875 },
+  { className: 'col-span-2 sm:col-span-4', aspect: '16 / 9', width: 1200, height: 675 },
 ];
 
 export default function Gallery({ images }: { images: Asset[] }) {
