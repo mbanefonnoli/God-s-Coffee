@@ -8,6 +8,7 @@ import Menu from '@/components/Menu';
 import About from '@/components/About';
 import Gallery from '@/components/Gallery';
 import Highlights from '@/components/Highlights';
+import Products from '@/components/Products';
 import MobileContactBar from '@/components/MobileContactBar';
 import Visit from '@/components/Visit';
 import Footer from '@/components/Footer';
@@ -46,6 +47,7 @@ export default function Home() {
       <main id="main">
         <Hero hero={hero} logo={logo} />
         <Menu />
+        <Products />
         <About image={gallery[0]} />
         <Highlights />
         <Gallery images={gallery} />

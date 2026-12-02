@@ -25,6 +25,15 @@ export const ui = {
   },
   menuCategoriesLabel: { ro: 'Categorii din meniu', en: 'Menu categories' },
 
+  shopHeading: { ro: 'La pachet', en: 'To take home' },
+  shopIntro: {
+    ro: 'Cafea de specialitate prăjită proaspăt și ceai Basilur, disponibile la bar.',
+    en: 'Freshly roasted specialty coffee and Basilur tea, available at the bar.',
+  },
+  shopCoffee: { ro: 'Cafea boabe', en: 'Coffee beans' },
+  shopTea: { ro: 'Ceai', en: 'Tea' },
+  navShop: { ro: 'La pachet', en: 'To take home' },
+
   aboutHeading: { ro: 'Despre noi', en: 'About us' },
   galleryHeading: { ro: 'Galerie', en: 'Gallery' },
   followInstagram: { ro: 'Urmărește-ne pe Instagram', en: 'Follow us on Instagram' },

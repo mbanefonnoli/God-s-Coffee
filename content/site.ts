@@ -16,6 +16,20 @@ export interface MenuCategory {
   items: MenuItem[];
 }
 
+export interface Product {
+  id: string;
+  kind: 'coffee' | 'tea';
+  name: L;
+  /** Sub-line: the origin region, or the tea's collection. */
+  origin?: L;
+  notes: L;
+  /** Variety / altitude / processing, as printed on the label. */
+  details?: L;
+  size: string;
+  price: number | null;
+  image: string;
+}
+
 export interface Hours {
   days: L;
   /** Opening range, e.g. "08:00 - 17:00". Ignored when `closed` is true. */
@@ -78,6 +92,143 @@ export const site = {
       },
     },
   ],
+  // Retail range, transcribed from the packaging. Prices are still blank on
+  // every label, so each renders the "to be confirmed" placeholder.
+  products: [
+    {
+      id: 'peru',
+      kind: 'coffee',
+      name: { ro: 'Peru', en: 'Peru' },
+      origin: { ro: 'Cajamarca', en: 'Cajamarca' },
+      notes: { ro: 'Note de toffee și alune.', en: 'Toffee and hazelnut notes.' },
+      details: {
+        ro: 'Typica, Caturra, Bourbon · 1600–2200 m · spălare și uscare la soare',
+        en: 'Typica, Caturra, Bourbon · 1600–2200 m · washed and sun-dried',
+      },
+      size: '250 g',
+      price: null,
+      image: '/images/products/peru.webp',
+    },
+    {
+      id: 'colombia',
+      kind: 'coffee',
+      name: { ro: 'Colombia', en: 'Colombia' },
+      origin: { ro: 'Antioquia La Gloria', en: 'Antioquia La Gloria' },
+      notes: {
+        ro: 'Miere, toffee și rom, cu vanilie, piersică și măr roșu; aciditate moderată.',
+        en: 'Honey, toffee and rum, with vanilla, peach and red apple; moderate acidity.',
+      },
+      details: {
+        ro: 'Castillo · 2000 m · fermentare 24 de ore · ferma Omar Javier · punctaj 88',
+        en: 'Castillo · 2000 m · 24-hour fermentation · Omar Javier farm · scored 88',
+      },
+      size: '250 g',
+      price: null,
+      image: '/images/products/colombia.webp',
+    },
+    {
+      id: 'ethiopia',
+      kind: 'coffee',
+      name: { ro: 'Ethiopia', en: 'Ethiopia' },
+      origin: { ro: 'Guji Tabe Burka', en: 'Guji Tabe Burka' },
+      notes: {
+        ro: 'Complexă și dulce: vanilie, miere, căpșuni, ananas și sirop de arțar.',
+        en: 'Complex and sweet: vanilla, honey, strawberry, pineapple and maple syrup.',
+      },
+      details: {
+        ro: 'Heirloom · 1850 m · procesare naturală · ferma Barkume',
+        en: 'Heirloom · 1850 m · natural process · Barkume farm',
+      },
+      size: '250 g',
+      price: null,
+      image: '/images/products/ethiopia.webp',
+    },
+    {
+      id: 'kenya',
+      kind: 'coffee',
+      name: { ro: 'Kenya', en: 'Kenya' },
+      origin: { ro: 'Nyeri', en: 'Nyeri' },
+      notes: { ro: 'Note de lime, zmeură și mandarine.', en: 'Lime, raspberry and mandarin notes.' },
+      details: { ro: 'SL28 · 1900–2300 m · spălare', en: 'SL28 · 1900–2300 m · washed' },
+      size: '250 g',
+      price: null,
+      image: '/images/products/kenya.webp',
+    },
+    {
+      id: 'el-salvador',
+      kind: 'coffee',
+      name: { ro: 'El Salvador', en: 'El Salvador' },
+      origin: { ro: 'Apaneca SHG', en: 'Apaneca SHG' },
+      notes: { ro: 'Dulce și corpolentă, de lapte și miere.', en: 'Sweet and full-bodied, milk and honey.' },
+      details: {
+        ro: 'Bourbon și Catimor · 1400 m · spălare și uscare la soare',
+        en: 'Bourbon and Catimor · 1400 m · washed and sun-dried',
+      },
+      size: '250 g',
+      price: null,
+      image: '/images/products/el-salvador.webp',
+    },
+    {
+      id: 'tea-moroccan-mint',
+      kind: 'tea',
+      name: { ro: 'Basilur · Moroccan Mint', en: 'Basilur · Moroccan Mint' },
+      origin: { ro: 'Ceai verde de Ceylon', en: 'Ceylon green tea' },
+      notes: { ro: 'Ceai verde cu mentă, 25 de plicuri.', en: 'Green tea with mint, 25 tea bags.' },
+      size: '37,5 g',
+      price: null,
+      image: '/images/products/tea-moroccan-mint.webp',
+    },
+    {
+      id: 'tea-peach-rose',
+      kind: 'tea',
+      name: { ro: 'Basilur · Peach Rose', en: 'Basilur · Peach Rose' },
+      origin: { ro: 'Ceai alb de Ceylon', en: 'Ceylon white tea' },
+      notes: { ro: 'Ceai alb cu piersică și trandafir, 20 de plicuri.', en: 'White tea with peach and rose, 20 tea bags.' },
+      size: '30 g',
+      price: null,
+      image: '/images/products/tea-peach-rose.webp',
+    },
+    {
+      id: 'tea-mango-orange',
+      kind: 'tea',
+      name: { ro: 'Basilur · Mango Orange', en: 'Basilur · Mango Orange' },
+      origin: { ro: 'Ceai alb de Ceylon', en: 'Ceylon white tea' },
+      notes: { ro: 'Ceai alb cu mango și portocale, 20 de plicuri.', en: 'White tea with mango and orange, 20 tea bags.' },
+      size: '30 g',
+      price: null,
+      image: '/images/products/tea-mango-orange.webp',
+    },
+    {
+      id: 'tea-masala-chai',
+      kind: 'tea',
+      name: { ro: 'Basilur · Masala Chai', en: 'Basilur · Masala Chai' },
+      origin: { ro: 'Ceai negru de Ceylon', en: 'Ceylon black tea' },
+      notes: { ro: 'Ceai negru cu condimente, 25 de plicuri.', en: 'Black tea with spices, 25 tea bags.' },
+      size: '50 g',
+      price: null,
+      image: '/images/products/tea-masala-chai.webp',
+    },
+    {
+      id: 'tea-mango-pineapple',
+      kind: 'tea',
+      name: { ro: 'Basilur · Mango & Pineapple', en: 'Basilur · Mango & Pineapple' },
+      origin: { ro: 'Ceai negru de Ceylon', en: 'Ceylon black tea' },
+      notes: { ro: 'Ceai negru cu mango și ananas, 25 de plicuri.', en: 'Black tea with mango and pineapple, 25 tea bags.' },
+      size: '50 g',
+      price: null,
+      image: '/images/products/tea-mango-pineapple.webp',
+    },
+    {
+      id: 'tea-frosty-afternoon',
+      kind: 'tea',
+      name: { ro: 'Basilur · Frosty Afternoon', en: 'Basilur · Frosty Afternoon' },
+      origin: { ro: 'Ceai negru de Ceylon', en: 'Ceylon black tea' },
+      notes: { ro: 'Ceai negru aromat, 25 de plicuri.', en: 'Flavoured black tea, 25 tea bags.' },
+      size: '50 g',
+      price: null,
+      image: '/images/products/tea-frosty-afternoon.webp',
+    },
+  ] as Product[],
   currency: 'RON',
   menu: [
     {
@@ -138,72 +289,6 @@ export const site = {
         { name: { ro: 'Turmeric latte', en: 'Turmeric latte' }, price: 20, size: '270 ml' },
         { name: { ro: 'Matcha latte', en: 'Matcha latte' }, price: 20, size: '270 ml' },
         { name: { ro: 'Matcha cocos', en: 'Coconut matcha' }, price: 20, size: '270 ml' },
-      ],
-    },
-    {
-      id: 'cafea-la-pachet',
-      title: { ro: 'Cafea la pachet', en: 'Beans to take home' },
-      items: [
-        {
-          name: { ro: 'Peru · Cajamarca', en: 'Peru · Cajamarca' },
-          description: {
-            ro: 'Note de toffee și alune. Typica, Caturra, Bourbon, 1600–2200 m, spălată și uscată la soare.',
-            en: 'Toffee and hazelnut notes. Typica, Caturra, Bourbon, 1600–2200 m, washed and sun-dried.',
-          },
-          size: '250 g',
-          price: null, // TODO: price from the owner (blank on the label)
-        },
-        {
-          name: { ro: 'Colombia · Antioquia La Gloria', en: 'Colombia · Antioquia La Gloria' },
-          description: {
-            ro: 'Miere, toffee și rom, cu vanilie, piersică și măr roșu; aciditate moderată. Castillo, 2000 m, fermentare 24 de ore. Punctaj 88.',
-            en: 'Honey, toffee and rum, with vanilla, peach and red apple; moderate acidity. Castillo, 2000 m, 24-hour fermentation. Scored 88.',
-          },
-          size: '250 g',
-          price: null, // TODO
-        },
-        {
-          name: { ro: 'Ethiopia · Guji Tabe Burka', en: 'Ethiopia · Guji Tabe Burka' },
-          description: {
-            ro: 'Complexă și dulce: vanilie, miere, căpșuni, ananas și sirop de arțar. Heirloom, 1850 m, procesare naturală.',
-            en: 'Complex and sweet: vanilla, honey, strawberry, pineapple and maple syrup. Heirloom, 1850 m, natural process.',
-          },
-          size: '250 g',
-          price: null, // TODO
-        },
-      ],
-    },
-    {
-      id: 'ceai-la-pachet',
-      title: { ro: 'Ceai la pachet', en: 'Tea to take home' },
-      items: [
-        {
-          name: { ro: 'Basilur · Moroccan Mint', en: 'Basilur · Moroccan Mint' },
-          description: {
-            ro: 'Ceai verde de Ceylon cu mentă, 25 de plicuri.',
-            en: 'Ceylon green tea with mint, 25 tea bags.',
-          },
-          size: '37,5 g',
-          price: null, // TODO
-        },
-        {
-          name: { ro: 'Basilur · Peach Rose', en: 'Basilur · Peach Rose' },
-          description: {
-            ro: 'Ceai alb de Ceylon cu piersică și trandafir, 20 de plicuri.',
-            en: 'Ceylon white tea with peach and rose, 20 tea bags.',
-          },
-          size: '30 g',
-          price: null, // TODO
-        },
-        {
-          name: { ro: 'Basilur · Masala Chai', en: 'Basilur · Masala Chai' },
-          description: {
-            ro: 'Ceai negru de Ceylon cu condimente, 25 de plicuri.',
-            en: 'Ceylon black tea with spices, 25 tea bags.',
-          },
-          size: '50 g',
-          price: null, // TODO
-        },
       ],
     },
     {

@@ -10,6 +10,7 @@ import type { UiKey } from '@/content/ui';
 
 const LINKS: Array<{ href: string; key: UiKey }> = [
   { href: '#menu', key: 'navMenu' },
+  { href: '#shop', key: 'navShop' },
   { href: '#about', key: 'navAbout' },
   { href: '#visit', key: 'navVisit' },
 ];
