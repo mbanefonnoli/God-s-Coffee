@@ -73,8 +73,8 @@ export const site = {
     {
       title: { ro: 'Cafea la pachet', en: 'Beans to take home' },
       text: {
-        ro: 'Pachete de cafea MABÓ disponibile la bar, pentru acasă.',
-        en: 'Bags of MABÓ coffee available at the bar, to brew at home.',
+        ro: 'Peru, Colombia și Ethiopia, prăjite proaspăt, în pachete de 250 g.',
+        en: 'Peru, Colombia and Ethiopia, freshly roasted, in 250 g bags.',
       },
     },
   ],
@@ -141,16 +141,68 @@ export const site = {
       ],
     },
     {
-      id: 'la-pachet',
+      id: 'cafea-la-pachet',
       title: { ro: 'Cafea la pachet', en: 'Beans to take home' },
       items: [
         {
-          name: { ro: 'Cafea boabe MABÓ', en: 'MABÓ coffee beans' },
+          name: { ro: 'Peru · Cajamarca', en: 'Peru · Cajamarca' },
           description: {
-            ro: 'Întreabă la bar ce origini avem azi.',
-            en: 'Ask at the bar which origins are in today.',
+            ro: 'Note de toffee și alune. Typica, Caturra, Bourbon, 1600–2200 m, spălată și uscată la soare.',
+            en: 'Toffee and hazelnut notes. Typica, Caturra, Bourbon, 1600–2200 m, washed and sun-dried.',
           },
-          price: null, // TODO: weights, origins and prices from the owner
+          size: '250 g',
+          price: null, // TODO: price from the owner (blank on the label)
+        },
+        {
+          name: { ro: 'Colombia · Antioquia La Gloria', en: 'Colombia · Antioquia La Gloria' },
+          description: {
+            ro: 'Miere, toffee și rom, cu vanilie, piersică și măr roșu; aciditate moderată. Castillo, 2000 m, fermentare 24 de ore. Punctaj 88.',
+            en: 'Honey, toffee and rum, with vanilla, peach and red apple; moderate acidity. Castillo, 2000 m, 24-hour fermentation. Scored 88.',
+          },
+          size: '250 g',
+          price: null, // TODO
+        },
+        {
+          name: { ro: 'Ethiopia · Guji Tabe Burka', en: 'Ethiopia · Guji Tabe Burka' },
+          description: {
+            ro: 'Complexă și dulce: vanilie, miere, căpșuni, ananas și sirop de arțar. Heirloom, 1850 m, procesare naturală.',
+            en: 'Complex and sweet: vanilla, honey, strawberry, pineapple and maple syrup. Heirloom, 1850 m, natural process.',
+          },
+          size: '250 g',
+          price: null, // TODO
+        },
+      ],
+    },
+    {
+      id: 'ceai-la-pachet',
+      title: { ro: 'Ceai la pachet', en: 'Tea to take home' },
+      items: [
+        {
+          name: { ro: 'Basilur · Moroccan Mint', en: 'Basilur · Moroccan Mint' },
+          description: {
+            ro: 'Ceai verde de Ceylon cu mentă, 25 de plicuri.',
+            en: 'Ceylon green tea with mint, 25 tea bags.',
+          },
+          size: '37,5 g',
+          price: null, // TODO
+        },
+        {
+          name: { ro: 'Basilur · Peach Rose', en: 'Basilur · Peach Rose' },
+          description: {
+            ro: 'Ceai alb de Ceylon cu piersică și trandafir, 20 de plicuri.',
+            en: 'Ceylon white tea with peach and rose, 20 tea bags.',
+          },
+          size: '30 g',
+          price: null, // TODO
+        },
+        {
+          name: { ro: 'Basilur · Masala Chai', en: 'Basilur · Masala Chai' },
+          description: {
+            ro: 'Ceai negru de Ceylon cu condimente, 25 de plicuri.',
+            en: 'Ceylon black tea with spices, 25 tea bags.',
+          },
+          size: '50 g',
+          price: null, // TODO
         },
       ],
     },
