@@ -309,7 +309,6 @@ export const site = {
       '/images/g3.webp',
       '/images/g4.webp',
       '/images/g5.webp',
-      '/images/g6.webp',
     ],
     alt: {
       hero: {
@@ -337,7 +336,6 @@ export const site = {
           ro: 'Frappe cu frișcă și sos de ciocolată',
           en: 'Frappe with whipped cream and chocolate sauce',
         },
-        { ro: 'Ilustrație: boabe de cafea împrăștiate', en: 'Illustration: scattered coffee beans' },
       ] as L[],
     },
   },
