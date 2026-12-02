@@ -15,6 +15,7 @@ export default function LangToggle({ className = '' }: { className?: string }) {
     <div
       role="group"
       aria-label={u('langLabel')}
+      translate="no"
       className={`flex items-center gap-1 rounded-full border border-hairline-dark/60 p-0.5 ${className}`}
     >
       {OPTIONS.map(({ code, short }, index) => (

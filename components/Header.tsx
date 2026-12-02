@@ -57,7 +57,10 @@ export default function Header({ logo }: { logo: Asset }) {
             loading="eager"
             className="h-9 w-9 shrink-0 sm:h-10 sm:w-10"
           />
-          <span className="font-display text-lg leading-none tracking-tight sm:text-xl">
+          <span
+            translate="no"
+            className="font-display text-lg leading-none tracking-tight sm:text-xl"
+          >
             {site.name}
           </span>
         </a>
