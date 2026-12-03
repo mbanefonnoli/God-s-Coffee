@@ -33,34 +33,48 @@ setting in the Cloudflare dashboard (Compute > Workers & Pages > Subdomain).
 `siteUrl` in `content/site.ts` is already set to the live URL, so canonical,
 Open Graph and JSON-LD all point at it.
 
+## What is on the page
+
+Header · hero · menu · **La pachet** (retail) · about · highlights · gallery ·
+visit · footer, plus a sticky Call/WhatsApp bar on mobile.
+
 ## Editing content
 
 **Every** visible string, price, link and image path lives in
 [content/site.ts](content/site.ts). UI chrome (button labels, section headings)
 lives in [content/ui.ts](content/ui.ts). Components never hardcode copy.
 
-Anything still marked `TODO` renders as a visible dashed placeholder reading
-"To be confirmed" — never as invented data, and never as the raw word "TODO".
-TODO fields are also omitted from the JSON-LD schema and from `llms.txt`.
+- `menu` — the drinks board, grouped into categories
+- `products` — the retail coffee and tea, each with its own photo
+- `highlights` — the three points between About and the gallery
+- `hours` — an entry with `closed: true` renders "Închis"/"Closed" and is
+  left out of the opening-hours schema
 
-Prices render as `14 lei` in Romanian and `14 RON` in English; set them as plain
-numbers in `menu`.
+Prices are plain numbers and render as `14 lei` in Romanian, `14 RON` in
+English. A `price` of `null` renders a dashed "to be confirmed" chip instead
+of a number — never a guess.
+
+Anything still marked `TODO` renders as a visible placeholder, never as the
+raw word "TODO", and TODO fields are omitted from the JSON-LD and `llms.txt`.
 
 ## Images
 
-Drop WebP files into [public/images/](public/images/) — see the README there for
-the expected filenames and aspect ratios. Until a file exists the page shows a
-placeholder block of the same aspect ratio, so layout never shifts. Add the
-matching alt text to `site.images.alt`.
+Put new photos in [photos-inbox/](photos-inbox/), not in `public/images/`:
+they need cropping and converting to WebP first. See the README in each folder.
+
+Each image URL carries a content hash computed at build time, so replacing a
+photo under the same filename still reaches browsers immediately despite the
+long cache lifetime in `public/_headers`.
+
+`public/images/hero.webp` is the only illustration left on the site; everything
+else is a real photo. A wide shot of the interior would replace it.
 
 ## Going live checklist
 
-1. Fill in every TODO in `content/site.ts` (name, tagline, about, city, address,
-   mapsUrl, hours, phone, whatsapp, menu, image alt text).
-2. Add the owner's photos to `public/images/`.
-3. Flip `indexable` to `true` — this switches `robots.txt` from `Disallow: /` to
+1. Replace the `about` paragraph — the last `MOCK:` marker in `content/site.ts`.
+2. Flip `indexable` to `true`. That switches `robots.txt` from `Disallow: /` to
    `Allow: /`, points it at the sitemap, and drops the `noindex` meta tag.
-4. Re-run `npm run deploy`.
+3. Re-run `npm run deploy`.
 
 Before adding **any** form, newsletter signup or online ordering, a privacy
 policy plus company details (legal name, CUI, registered address) are required —

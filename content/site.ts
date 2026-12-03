@@ -174,11 +174,18 @@ export const site = {
       id: 'rwanda',
       kind: 'coffee',
       name: { ro: 'Rwanda', en: 'Rwanda' },
-      // TODO: origin, tasting notes, variety/altitude/processing and a
-      // packshot. The owner gave the price only.
+      origin: { ro: 'Remera Gisagara', en: 'Remera Gisagara' },
+      notes: {
+        ro: 'Note dulci-fructate de ciocolată, caramel și fructe tropicale (mango și ananas).',
+        en: 'Sweet, fruity notes of chocolate, caramel and tropical fruit (mango and pineapple).',
+      },
+      details: {
+        ro: 'Red Bourbon · 1700–2000 m · spălare · Cooperativa Bufcoffee',
+        en: 'Red Bourbon · 1700–2000 m · washed · Bufcoffee Cooperative',
+      },
       size: '250 g',
       price: 63,
-      image: '',
+      image: '/images/products/rwanda.webp',
     },
     {
       id: 'tea-moroccan-mint',
@@ -229,6 +236,16 @@ export const site = {
       size: '50 g',
       price: 40,
       image: '/images/products/tea-mango-pineapple.webp',
+    },
+    {
+      id: 'tea-orient-delight',
+      kind: 'tea',
+      name: { ro: 'Basilur · Orient Delight', en: 'Basilur · Orient Delight' },
+      origin: { ro: 'Ceai negru de Ceylon', en: 'Ceylon black tea' },
+      notes: { ro: 'Ceai negru pur de Ceylon, 25 de plicuri.', en: 'Pure Ceylon black tea, 25 tea bags.' },
+      size: '50 g',
+      price: 40,
+      image: '/images/products/tea-orient-delight.webp',
     },
     {
       id: 'tea-frosty-afternoon',

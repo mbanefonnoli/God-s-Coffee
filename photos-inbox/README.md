@@ -29,3 +29,9 @@ folder, so nothing private gets published by accident.
 | `g4`        | people enjoying coffee, the space     | wide, 16:9   |
 
 Send more than five and I will pick the strongest.
+
+## Already used
+
+Capture.JPG, Capture1.JPG and Capture2.JPG are the gallery shots, and
+`product/` holds the retail packshots. Replacing a file here does nothing on
+its own - the images under `public/images/` are generated from these.

@@ -1,11 +1,23 @@
-Drop the owner's photos here as WebP, max ~200 KB each:
+Images used by the page. Replace a file and the build picks it up: each one
+gets a content hash in its URL, so browsers fetch the new version immediately
+rather than serving a cached copy.
 
-- `hero.webp`  (1920x1280, 3:2)
-- `g1.webp`    (1200x1200, 1:1  - also used in the About section as 4:5)
-- `g2.webp`    (700x875,   4:5)
-- `g3.webp`    (700x875,   4:5)
-- `g4.webp`    (1200x675,  16:9)
+| File              | Where it appears            | Shape  |
+|-------------------|-----------------------------|--------|
+| `hero.webp`       | hero background             | 3:2    |
+| `g1.webp`         | gallery (large) + About     | 1:1    |
+| `g2.webp`         | gallery                     | 4:5    |
+| `g3.webp`         | gallery                     | 4:5    |
+| `g4.webp`         | gallery                     | 4:5    |
+| `g5.webp`         | gallery                     | 4:5    |
+| `logo-cream.webp` | header and hero logo        | 1:1    |
+| `products/*.webp` | the "La pachet" section     | 3:4    |
 
-Until a file exists, the page renders a labelled placeholder of the same
-aspect ratio instead. Add the matching alt text to
-`content/site.ts -> images.alt`.
+`hero.webp` is still an illustration: there is no wide photo of the interior
+yet. Everything else is a real photo.
+
+Alt text for each lives in `content/site.ts` under `images.alt` (gallery) and
+on each entry in `products` (retail).
+
+Drop new photos into `photos-inbox/` rather than here; they need cropping and
+converting first.
