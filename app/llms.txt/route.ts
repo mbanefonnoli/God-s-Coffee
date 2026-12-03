@@ -32,7 +32,8 @@ function buildLlmsTxt(): string {
     for (const product of site.products) {
       const price = product.price === null ? 'price to be confirmed' : formatPrice(product.price, 'en');
       const origin = product.origin ? ` (${product.origin.en})` : '';
-      lines.push(`- ${product.name.en}${origin}, ${product.size} - ${price}. ${product.notes.en}`);
+      const notes = product.notes ? ` ${product.notes.en}` : '';
+      lines.push(`- ${product.name.en}${origin}, ${product.size} - ${price}.${notes}`);
     }
     lines.push('');
   }

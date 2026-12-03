@@ -32,6 +32,7 @@ export const ui = {
   },
   shopCoffee: { ro: 'Cafea boabe', en: 'Coffee beans' },
   shopTea: { ro: 'Ceai', en: 'Tea' },
+  productPhotoSoon: { ro: 'Fotografie în curând', en: 'Photo coming soon' },
   navShop: { ro: 'La pachet', en: 'To take home' },
 
   aboutHeading: { ro: 'Despre noi', en: 'About us' },

@@ -22,11 +22,12 @@ export interface Product {
   name: L;
   /** Sub-line: the origin region, or the tea's collection. */
   origin?: L;
-  notes: L;
+  notes?: L;
   /** Variety / altitude / processing, as printed on the label. */
   details?: L;
   size: string;
   price: number | null;
+  /** Empty until a packshot exists; the card shows a placeholder instead. */
   image: string;
 }
 
@@ -107,7 +108,7 @@ export const site = {
         en: 'Typica, Caturra, Bourbon · 1600–2200 m · washed and sun-dried',
       },
       size: '250 g',
-      price: null,
+      price: 60,
       image: '/images/products/peru.webp',
     },
     {
@@ -124,7 +125,7 @@ export const site = {
         en: 'Castillo · 2000 m · 24-hour fermentation · Omar Javier farm · scored 88',
       },
       size: '250 g',
-      price: null,
+      price: 68,
       image: '/images/products/colombia.webp',
     },
     {
@@ -141,7 +142,7 @@ export const site = {
         en: 'Heirloom · 1850 m · natural process · Barkume farm',
       },
       size: '250 g',
-      price: null,
+      price: 68,
       image: '/images/products/ethiopia.webp',
     },
     {
@@ -152,7 +153,7 @@ export const site = {
       notes: { ro: 'Note de lime, zmeură și mandarine.', en: 'Lime, raspberry and mandarin notes.' },
       details: { ro: 'SL28 · 1900–2300 m · spălare', en: 'SL28 · 1900–2300 m · washed' },
       size: '250 g',
-      price: null,
+      price: 60,
       image: '/images/products/kenya.webp',
     },
     {
@@ -166,8 +167,18 @@ export const site = {
         en: 'Bourbon and Catimor · 1400 m · washed and sun-dried',
       },
       size: '250 g',
-      price: null,
+      price: 58,
       image: '/images/products/el-salvador.webp',
+    },
+    {
+      id: 'rwanda',
+      kind: 'coffee',
+      name: { ro: 'Rwanda', en: 'Rwanda' },
+      // TODO: origin, tasting notes, variety/altitude/processing and a
+      // packshot. The owner gave the price only.
+      size: '250 g',
+      price: 63,
+      image: '',
     },
     {
       id: 'tea-moroccan-mint',
@@ -176,7 +187,7 @@ export const site = {
       origin: { ro: 'Ceai verde de Ceylon', en: 'Ceylon green tea' },
       notes: { ro: 'Ceai verde cu mentă, 25 de plicuri.', en: 'Green tea with mint, 25 tea bags.' },
       size: '37,5 g',
-      price: null,
+      price: 40,
       image: '/images/products/tea-moroccan-mint.webp',
     },
     {
@@ -186,7 +197,7 @@ export const site = {
       origin: { ro: 'Ceai alb de Ceylon', en: 'Ceylon white tea' },
       notes: { ro: 'Ceai alb cu piersică și trandafir, 20 de plicuri.', en: 'White tea with peach and rose, 20 tea bags.' },
       size: '30 g',
-      price: null,
+      price: 40,
       image: '/images/products/tea-peach-rose.webp',
     },
     {
@@ -196,7 +207,7 @@ export const site = {
       origin: { ro: 'Ceai alb de Ceylon', en: 'Ceylon white tea' },
       notes: { ro: 'Ceai alb cu mango și portocale, 20 de plicuri.', en: 'White tea with mango and orange, 20 tea bags.' },
       size: '30 g',
-      price: null,
+      price: 40,
       image: '/images/products/tea-mango-orange.webp',
     },
     {
@@ -206,7 +217,7 @@ export const site = {
       origin: { ro: 'Ceai negru de Ceylon', en: 'Ceylon black tea' },
       notes: { ro: 'Ceai negru cu condimente, 25 de plicuri.', en: 'Black tea with spices, 25 tea bags.' },
       size: '50 g',
-      price: null,
+      price: 40,
       image: '/images/products/tea-masala-chai.webp',
     },
     {
@@ -216,7 +227,7 @@ export const site = {
       origin: { ro: 'Ceai negru de Ceylon', en: 'Ceylon black tea' },
       notes: { ro: 'Ceai negru cu mango și ananas, 25 de plicuri.', en: 'Black tea with mango and pineapple, 25 tea bags.' },
       size: '50 g',
-      price: null,
+      price: 40,
       image: '/images/products/tea-mango-pineapple.webp',
     },
     {
@@ -226,7 +237,7 @@ export const site = {
       origin: { ro: 'Ceai negru de Ceylon', en: 'Ceylon black tea' },
       notes: { ro: 'Ceai negru aromat, 25 de plicuri.', en: 'Flavoured black tea, 25 tea bags.' },
       size: '50 g',
-      price: null,
+      price: 40,
       image: '/images/products/tea-frosty-afternoon.webp',
     },
   ] as Product[],

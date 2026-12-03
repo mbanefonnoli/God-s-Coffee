@@ -11,17 +11,28 @@ function Card({ product, index }: { product: Product; index: number }) {
 
   return (
     <Reveal as="li" delay={(index % 4) * 60} className="flex h-full flex-col">
-      <div className="overflow-hidden rounded-sm bg-white">
-        <Image
-          src={product.image}
-          alt={`${t(product.name)}${product.origin ? ` · ${t(product.origin)}` : ''}`}
-          width={480}
-          height={640}
-          loading="lazy"
-          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-          className="h-full w-full object-cover"
-        />
-      </div>
+      {product.image ? (
+        <div className="overflow-hidden rounded-sm bg-white">
+          <Image
+            src={product.image}
+            alt={`${t(product.name)}${product.origin ? ` · ${t(product.origin)}` : ''}`}
+            width={480}
+            height={640}
+            loading="lazy"
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+            className="h-full w-full object-cover"
+          />
+        </div>
+      ) : (
+        <div
+          className="flex items-center justify-center rounded-sm border-2 border-dashed border-hairline bg-cream/60 px-4 text-center"
+          style={{ aspectRatio: '3 / 4' }}
+        >
+          <span className="text-xs tracking-wide text-muted-ink uppercase">
+            {u('productPhotoSoon')}
+          </span>
+        </div>
+      )}
 
       <h4 className="mt-4 font-display text-lg leading-snug text-ink">{t(product.name)}</h4>
       {product.origin && (
@@ -29,7 +40,9 @@ function Card({ product, index }: { product: Product; index: number }) {
           {t(product.origin)}
         </p>
       )}
-      <p className="mt-2 mb-3 text-sm leading-relaxed text-muted-ink">{t(product.notes)}</p>
+      {product.notes && (
+        <p className="mt-2 mb-3 text-sm leading-relaxed text-muted-ink">{t(product.notes)}</p>
+      )}
       {product.details && (
         <p className="mt-1.5 mb-3 text-xs leading-relaxed text-muted-ink/85">{t(product.details)}</p>
       )}
