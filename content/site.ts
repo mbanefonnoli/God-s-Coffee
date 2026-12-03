@@ -260,7 +260,7 @@ export const site = {
         { name: { ro: 'Long black', en: 'Long black' }, price: 15, size: '110 ml' },
         { name: { ro: 'Americano', en: 'Americano' }, price: 15, size: '160 ml' },
         { name: { ro: 'Cortado', en: 'Cortado' }, price: 15, size: '80 ml' },
-        { name: { ro: 'Filtru V60', en: 'V60 filter' }, price: 12, size: '200 ml' },
+        { name: { ro: 'Filtru V60', en: 'V60 filter' }, price: 22, size: '200 ml' },
         { name: { ro: 'French press', en: 'French press' }, price: 22, size: '250 ml' },
       ],
     },
