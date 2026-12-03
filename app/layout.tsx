@@ -72,7 +72,7 @@ function buildJsonLd() {
     })
     .filter((entry) => entry !== null);
 
-  const sameAs = [site.social.instagram, site.social.tiktok].filter(
+  const sameAs = [site.social.instagram, site.social.tiktok, site.social.facebook].filter(
     (url) => !!real(url),
   );
 

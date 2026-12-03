@@ -65,6 +65,7 @@ function buildLlmsTxt(): string {
   lines.push('## Links');
   lines.push(`- Instagram: ${site.social.instagram}`);
   lines.push(`- TikTok: ${site.social.tiktok}`);
+  lines.push(`- Facebook: ${site.social.facebook}`);
   const mapsUrl = real(site.mapsUrl);
   if (mapsUrl) lines.push(`- Google Maps: ${mapsUrl}`);
   const url = real(site.siteUrl);

@@ -70,6 +70,13 @@ export default function Gallery({ images }: { images: Asset[] }) {
           >
             {u('watchTiktok')}
           </ExternalLink>
+          <ExternalLink
+            href={site.social.facebook}
+            label={u('followFacebook')}
+            className="flex min-h-12 items-center justify-center rounded-full border border-ink/25 px-6 text-center text-base font-semibold text-ink transition-colors hover:bg-cream-soft"
+          >
+            {u('followFacebook')}
+          </ExternalLink>
         </div>
       </div>
     </section>

@@ -66,6 +66,7 @@ export const site = {
   social: {
     instagram: 'https://www.instagram.com/godscoffeetea',
     tiktok: 'https://www.tiktok.com/@godscoffee1',
+    facebook: 'https://www.facebook.com/profile.php?id=100063508511406',
   },
   // Three short points shown between About and the gallery. The first two are
   // the owner's own words; keep them factual.

@@ -38,6 +38,7 @@ export const ui = {
   galleryHeading: { ro: 'Galerie', en: 'Gallery' },
   followInstagram: { ro: 'Urmărește-ne pe Instagram', en: 'Follow us on Instagram' },
   watchTiktok: { ro: 'Vezi-ne pe TikTok', en: 'Watch on TikTok' },
+  followFacebook: { ro: 'Urmărește-ne pe Facebook', en: 'Follow us on Facebook' },
 
   visitHeading: { ro: 'Vizitează-ne', en: 'Visit us' },
   addressLabel: { ro: 'Adresă', en: 'Address' },

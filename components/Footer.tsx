@@ -24,6 +24,15 @@ export default function Footer({ year }: { year: number }) {
             </li>
             <li>
               <ExternalLink
+                href={site.social.facebook}
+                label="Facebook"
+                className="flex min-h-11 items-center text-base font-medium text-muted-cream transition-colors hover:text-cream"
+              >
+                Facebook
+              </ExternalLink>
+            </li>
+            <li>
+              <ExternalLink
                 href={site.social.tiktok}
                 label="TikTok"
                 className="flex min-h-11 items-center text-base font-medium text-muted-cream transition-colors hover:text-cream"

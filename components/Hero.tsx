@@ -17,7 +17,7 @@ export default function Hero({ hero, logo }: { hero: Asset; logo: Asset }) {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden bg-espresso text-cream sm:min-h-[36rem]"
+      className="relative isolate flex min-h-[min(calc(100svh-4rem),34rem)] flex-col justify-between overflow-hidden bg-espresso text-cream sm:min-h-[32rem]"
     >
       {/* Background: real photo when available, warm gradient otherwise. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
@@ -40,7 +40,7 @@ export default function Hero({ hero, logo }: { hero: Asset; logo: Asset }) {
       </div>
 
       {logo.exists && (
-        <div className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12">
+        <div className="mx-auto w-full max-w-6xl px-4 pt-7 sm:px-6 sm:pt-9">
           <Image
             src={logo.src}
             alt=""
@@ -52,7 +52,7 @@ export default function Hero({ hero, logo }: { hero: Asset; logo: Asset }) {
         </div>
       )}
 
-      <div className="mx-auto w-full max-w-6xl px-4 pt-10 pb-10 sm:px-6 sm:pt-16 sm:pb-20">
+      <div className="mx-auto w-full max-w-6xl px-4 pt-8 pb-10 sm:px-6 sm:pt-10 sm:pb-16">
         {!hero.exists && (
           <Placeholder label="photoPlaceholder" tone="dark" className="mb-5" />
         )}
