@@ -286,7 +286,6 @@ export const site = {
         { name: { ro: 'Ceai', en: 'Tea' }, price: 15, size: '250 ml' },
         { name: { ro: 'Ceai latte', en: 'Tea latte' }, price: 18, size: '250 ml' },
         { name: { ro: 'Ciocolată caldă', en: 'Hot chocolate' }, price: 18, size: '270 ml' },
-        { name: { ro: 'Ciocolată Ruby', en: 'Ruby chocolate' }, price: 22, size: '60 g' },
         { name: { ro: 'Turmeric latte', en: 'Turmeric latte' }, price: 20, size: '270 ml' },
         { name: { ro: 'Matcha latte', en: 'Matcha latte' }, price: 20, size: '270 ml' },
         { name: { ro: 'Matcha cocos', en: 'Coconut matcha' }, price: 20, size: '270 ml' },
@@ -298,7 +297,6 @@ export const site = {
       items: [
         { name: { ro: 'Brioșe', en: 'Brioche' }, price: 9 },
         { name: { ro: 'Croissant', en: 'Croissant' }, price: 11 },
-        { name: { ro: 'Baton cu brânză', en: 'Cheese stick' }, price: 7, size: '40-50 g' },
       ],
     },
   ] as MenuCategory[],
