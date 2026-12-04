@@ -339,8 +339,8 @@ export const site = {
     ],
     alt: {
       hero: {
-        ro: 'Ilustrație: o ramură de cafea cu frunze, cireșe și boabe',
-        en: 'Illustration: a coffee branch with leaves, cherries and beans',
+        ro: "Interiorul cafenelei God's Coffee: barul, espressorul și peretele turcoaz",
+        en: "Inside God's Coffee: the bar, the espresso machine and the teal wall",
       },
       gallery: [
         {

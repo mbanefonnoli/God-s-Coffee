@@ -26,8 +26,8 @@ export default function Hero({ hero, logo }: { hero: Asset; logo: Asset }) {
             src={hero.src}
             exists
             alt={undefined}
-            width={1920}
-            height={1280}
+            width={1584}
+            height={672}
             aspect="3 / 2"
             priority
             sizes="100vw"
@@ -36,7 +36,8 @@ export default function Hero({ hero, logo }: { hero: Asset; logo: Asset }) {
         ) : (
           <div className="h-full w-full bg-[radial-gradient(120%_90%_at_20%_0%,#433024_0%,#1E1410_60%,#140D09_100%)]" />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/75 to-espresso/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/80 to-espresso/35" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-espresso/70 to-transparent" />
       </div>
 
       {logo.exists && (
